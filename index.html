@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jejak Kopi - Nikmati Waktu Berhenti Sejenak</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --coffee-dark: #201d1d;
+        --coffee-medium: #5d4037;
+        --coffee-light: #8d6e63;
+        --cream: #fff8e1;
+        --light-brown: #efebe9;
+        --accent-brown: #a0522d;
+        --warm-white: #fafafa;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(
+          135deg,
+          var(--warm-white) 0%,
+          var(--cream) 100%
+        );
+        color: var(--coffee-dark);
+        overflow-x: hidden;
+      }
+
+      .coffee-gradient {
+        background: linear-gradient(
+          135deg,
+          var(--coffee-dark) 0%,
+          var(--coffee-medium) 50%,
+          var(--accent-brown) 100%
+        );
+      }
+
+      .coffee-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(160, 82, 45, 0.1);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .coffee-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(160, 82, 45, 0.2);
+        border-color: var(--accent-brown);
+      }
+
+      .floating-animation {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        33% {
+          transform: translateY(-10px) rotate(1deg);
+        }
+        66% {
+          transform: translateY(-5px) rotate(-1deg);
+        }
+      }
+
+      .coffee-bean {
+        width: 20px;
+        height: 20px;
+        background: var(--coffee-medium);
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        position: relative;
+        animation: spin 10s linear infinite;
+      }
+
+      .coffee-bean::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 2px;
+        height: 70%;
+        background: var(--cream);
+        transform: translate(-50%, -50%);
+        border-radius: 1px;
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .steam {
+        width: 4px;
+        height: 40px;
+        background: linear-gradient(
+          to top,
+          transparent,
+          rgba(255, 255, 255, 0.6),
+          transparent
+        );
+        border-radius: 2px;
+        animation: steam-rise 2s ease-in-out infinite;
+      }
+
+      @keyframes steam-rise {
+        0% {
+          opacity: 0;
+          transform: translateY(0px) scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(-20px) scale(1.1);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-40px) scale(0.8);
+        }
+      }
+
+      .quantity-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .quantity-btn {
+        width: 30px;
+        height: 30px;
+        border: 1px solid var(--coffee-light);
+        background: var(--warm-white);
+        color: var(--coffee-dark);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+      }
+
+      .quantity-btn:hover {
+        background: var(--coffee-light);
+        color: white;
+        transform: scale(1.1);
+      }
+
+      .quantity-display {
+        min-width: 40px;
+        text-align: center;
+        font-weight: 600;
+        padding: 4px;
+        background: var(--light-brown);
+        border-radius: 8px;
+      }
+
+      .order-summary {
+        background: linear-gradient(
+          135deg,
+          var(--cream) 0%,
+          var(--light-brown) 100%
+        );
+        border: 2px solid var(--coffee-light);
+        border-radius: 16px;
+        padding: 24px;
+        margin-top: 24px;
+        position: sticky;
+        top: 20px;
+      }
+
+      .whatsapp-btn {
+        background: linear-gradient(135deg, #25d366 0%, #1da851 100%);
+        transition: all 0.3s ease;
+      }
+
+      .whatsapp-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+      }
+
+      .brand-title {
+        font-family: "Dancing Script", cursive;
+        background: linear-gradient(
+          135deg,
+          var(--coffee-dark) 0%,
+          var(--accent-brown) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .section-divider {
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--coffee-light),
+          transparent
+        );
+        margin: 48px 0;
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 24px;
+      }
+
+      .order-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 8px;
+        margin-bottom: 8px;
+      }
+
+      .location-info {
+        background: rgba(255, 255, 255, 0.9);
+        border-left: 4px solid var(--accent-brown);
+        padding: 20px;
+        border-radius: 0 12px 12px 0;
+      }
+
+      @media (max-width: 768px) {
+        .menu-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header Section -->
+    <header class="coffee-gradient text-white py-20 relative overflow-hidden">
+      <div class="absolute inset-0">
+        <div
+          class="absolute top-20 left-20 coffee-bean floating-animation"
+          style="animation-delay: 0s"
+        ></div>
+        <div
+          class="absolute top-32 right-32 coffee-bean floating-animation"
+          style="animation-delay: 1s"
+        ></div>
+        <div
+          class="absolute bottom-20 left-1/3 coffee-bean floating-animation"
+          style="animation-delay: 2s"
+        ></div>
+        <div
+          class="absolute top-1/2 right-20 coffee-bean floating-animation"
+          style="animation-delay: 3s"
+        ></div>
+      </div>
+
+      <div class="container mx-auto px-6 text-center relative z-10">
+        <div class="flex justify-center items-center mb-6">
+          <div class="steam mr-2" style="animation-delay: 0s"></div>
+          <div class="steam mr-2" style="animation-delay: 0.5s"></div>
+          <div class="steam" style="animation-delay: 1s"></div>
+        </div>
+
+        <h1 class="text-6xl md:text-8xl font-bold brand-title mb-6 text-white">
+          Jeda Kopi
+        </h1>
+        <p
+          class="text-xl md:text-2xl mb-8 text-gray-100 font-light max-w-4xl mx-auto leading-relaxed"
+        >
+          Karena di tengah riuh dunia, selalu ada waktu untuk jeda dan secangkir
+          kopi.
+        </p>
+        <p class="text-lg text-gray-200 italic">
+          Jeda Kopi — nikmati waktu berhenti sejenak, biar hati ikut tenang.
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+      <!-- About Section -->
+      <section class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-gray-800 mb-8">Tentang Jeda Kopi</h2>
+        <div class="max-w-4xl mx-auto">
+          <p class="text-lg text-gray-600 leading-relaxed mb-8">
+            Di Jeda Kopi, kami percaya bahwa setiap tegukan kopi adalah momen
+            untuk berhenti sejenak dari hiruk pikuk kehidupan. Dengan biji kopi
+            pilihan dan racikan yang sempurna, kami hadirkan pengalaman ngopi
+            yang tak terlupakan.
+          </p>
+
+          <div class="location-info">
+            <div class="flex items-center justify-center mb-4">
+              <i
+                class="fas fa-map-marker-alt text-2xl mr-3"
+                style="color: var(--accent-brown)"
+              ></i>
+              <h3 class="text-xl font-semibold">Lokasi Kami</h3>
+            </div>
+            <p class="text-lg">Jl. Kedai Kopi No. 27, Purwokerto, Indonesia</p>
+            <div class="flex items-center justify-center mt-4">
+              <i
+                class="fas fa-phone text-lg mr-2"
+                style="color: var(--accent-brown)"
+              ></i>
+              <span>WhatsApp: 085298267303</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Menu & Ordering Section -->
+      <section class="mb-16">
+        <h2
+          class="text-4xl font-bold text-center mb-12"
+          style="color: var(--coffee-dark)"
+        >
+          Menu & Pemesanan
+        </h2>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+          <!-- Menu Items -->
+          <div class="lg:col-span-2">
+            <h3
+              class="text-2xl font-semibold mb-6"
+              style="color: var(--coffee-medium)"
+            >
+              Pilih Menu Favorit Anda
+            </h3>
+            <div class="menu-grid" id="menuContainer">
+              <!-- Menu items will be populated by JavaScript -->
+            </div>
+          </div>
+
+          <!-- Order Summary -->
+          <div class="lg:col-span-1">
+            <div class="order-summary">
+              <h3
+                class="text-2xl font-bold mb-6 text-center"
+                style="color: var(--coffee-dark)"
+              >
+                <i class="fas fa-shopping-cart mr-2"></i>Pesanan Anda
+              </h3>
+
+              <div id="orderItems" class="mb-6 min-h-20">
+                <p class="text-center text-gray-500 italic">
+                  Belum ada item dipilih
+                </p>
+              </div>
+
+              <div
+                class="border-t-2 pt-4 mb-6"
+                style="border-color: var(--coffee-light)"
+              >
+                <div
+                  class="flex justify-between items-center text-xl font-bold"
+                >
+                  <span>Total:</span>
+                  <span id="totalPrice" style="color: var(--accent-brown)"
+                    >Rp 0</span
+                  >
+                </div>
+              </div>
+
+              <!-- Customer Info Form -->
+              <div class="mb-6">
+                <h4 class="font-semibold mb-3">Informasi Pemesan:</h4>
+                <input
+                  type="text"
+                  id="customerName"
+                  placeholder="Nama lengkap"
+                  class="w-full p-3 border border-gray-300 rounded-lg mb-3 focus:outline-none focus:border-yellow-600"
+                />
+                <input
+                  type="tel"
+                  id="customerPhone"
+                  placeholder="Nomor HP"
+                  class="w-full p-3 border border-gray-300 rounded-lg mb-3 focus:outline-none focus:border-yellow-600"
+                />
+                <textarea
+                  id="customerNotes"
+                  placeholder="Catatan tambahan (opsional)"
+                  class="w-full p-3 border border-gray-300 rounded-lg resize-none h-20 focus:outline-none focus:border-yellow-600"
+                ></textarea>
+              </div>
+
+              <button
+                onclick="processOrder()"
+                class="whatsapp-btn w-full py-4 text-white font-bold rounded-lg text-lg transition-all duration-300 transform hover:scale-105"
+                id="orderButton"
+                disabled
+              >
+                <i class="fab fa-whatsapp mr-2"></i>Pesan via WhatsApp
+              </button>
+
+              <p class="text-sm text-gray-500 text-center mt-3">
+                Pesanan akan dikirim langsung ke WhatsApp kami
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="coffee-gradient text-white py-12 text-center">
+      <div class="container mx-auto px-6">
+        <div class="mb-8">
+          <h3 class="text-2xl font-bold brand-title text-white mb-4">
+            Jejak Kopi
+          </h3>
+          <p class="text-gray-200 mb-4">
+            Nikmati waktu berhenti sejenak, biar hati ikut tenang
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 mb-8">
+          <div>
+            <h4 class="font-semibold mb-3">Kontak</h4>
+            <p class="text-gray-200">
+              <i class="fab fa-whatsapp mr-2"></i>085298267303
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-3">Lokasi</h4>
+            <p class="text-gray-200">
+              <i class="fas fa-map-marker-alt mr-2"></i>Jl. Kedai Kopi No. 27,
+              Purwokerto
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-3">Jam Operasional</h4>
+            <p class="text-gray-200">Setiap hari: 07:00 - 22:00</p>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-400 pt-6">
+          <p class="text-gray-300">
+            &copy; 2024 Jejak Kopi. Semua hak cipta dilindungi.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Menu data
+      const menuItems = [
+        { name: "Espresso", price: 8000, category: "Hot Coffee" },
+        { name: "Americano", price: 10000, category: "Hot Coffee" },
+        { name: "Cappuccino", price: 15000, category: "Hot Coffee" },
+        { name: "Latte Kopi Susu", price: 15000, category: "Hot Coffee" },
+        { name: "Mocca Latte", price: 18000, category: "Hot Coffee" },
+        { name: "Caramel Macchiato", price: 20000, category: "Hot Coffee" },
+        {
+          name: "Es Kopi Susu Gula Aren",
+          price: 15000,
+          category: "Iced Coffee",
+        },
+        { name: "Matcha Latte", price: 18000, category: "Non Coffee" },
+        { name: "Red Velvet Latte", price: 18000, category: "Specialty" },
+        { name: "Choco Hazelnut", price: 17000, category: "Specialty" },
+      ];
+
+      let cart = {};
+
+      // Format currency
+      function formatCurrency(amount) {
+        return new Intl.NumberFormat("id-ID", {
+          style: "currency",
+          currency: "IDR",
+          minimumFractionDigits: 0,
+        }).format(amount);
+      }
+
+      // Render menu items
+      function renderMenu() {
+        const container = document.getElementById("menuContainer");
+        container.innerHTML = "";
+
+        menuItems.forEach((item, index) => {
+          const menuCard = document.createElement("div");
+          menuCard.className = "coffee-card p-6 rounded-xl shadow-lg";
+
+          menuCard.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h4 class="text-xl font-semibold mb-2" style="color: var(--coffee-dark);">${
+                              item.name
+                            }</h4>
+                            <p class="text-sm text-gray-500 mb-2">${
+                              item.category
+                            }</p>
+                            <p class="text-2xl font-bold" style="color: var(--accent-brown);">${formatCurrency(
+                              item.price
+                            )}</p>
+                        </div>
+                        <div class="text-3xl">
+                            <i class="fas fa-coffee" style="color: var(--coffee-light);"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="quantity-controls mt-4">
+                        <button class="quantity-btn" onclick="decreaseQuantity('${
+                          item.name
+                        }')">-</button>
+                        <div class="quantity-display" id="qty-${item.name.replace(
+                          /\s+/g,
+                          "-"
+                        )}">${cart[item.name] || 0}</div>
+                        <button class="quantity-btn" onclick="increaseQuantity('${
+                          item.name
+                        }')">+</button>
+                    </div>
+                `;
+
+          container.appendChild(menuCard);
+        });
+      }
+
+      // Increase quantity
+      function increaseQuantity(itemName) {
+        if (!cart[itemName]) cart[itemName] = 0;
+        cart[itemName]++;
+        updateQuantityDisplay(itemName);
+        updateOrderSummary();
+      }
+
+      // Decrease quantity
+      function decreaseQuantity(itemName) {
+        if (cart[itemName] && cart[itemName] > 0) {
+          cart[itemName]--;
+          if (cart[itemName] === 0) {
+            delete cart[itemName];
+          }
+        }
+        updateQuantityDisplay(itemName);
+        updateOrderSummary();
+      }
+
+      // Update quantity display
+      function updateQuantityDisplay(itemName) {
+        const qtyElement = document.getElementById(
+          `qty-${itemName.replace(/\s+/g, "-")}`
+        );
+        if (qtyElement) {
+          qtyElement.textContent = cart[itemName] || 0;
+        }
+      }
+
+      // Update order summary
+      function updateOrderSummary() {
+        const orderItemsContainer = document.getElementById("orderItems");
+        const totalPriceElement = document.getElementById("totalPrice");
+        const orderButton = document.getElementById("orderButton");
+
+        if (Object.keys(cart).length === 0) {
+          orderItemsContainer.innerHTML =
+            '<p class="text-center text-gray-500 italic">Belum ada item dipilih</p>';
+          totalPriceElement.textContent = "Rp 0";
+          orderButton.disabled = true;
+          orderButton.classList.add("opacity-50", "cursor-not-allowed");
+          return;
+        }
+
+        let orderHTML = "";
+        let total = 0;
+
+        Object.entries(cart).forEach(([itemName, quantity]) => {
+          const item = menuItems.find((m) => m.name === itemName);
+          const subtotal = item.price * quantity;
+          total += subtotal;
+
+          orderHTML += `
+                    <div class="order-item">
+                        <div>
+                            <div class="font-semibold">${itemName}</div>
+                            <div class="text-sm text-gray-500">${quantity} x ${formatCurrency(
+            item.price
+          )}</div>
+                        </div>
+                        <div class="font-bold" style="color: var(--accent-brown);">${formatCurrency(
+                          subtotal
+                        )}</div>
+                    </div>
+                `;
+        });
+
+        orderItemsContainer.innerHTML = orderHTML;
+        totalPriceElement.textContent = formatCurrency(total);
+
+        orderButton.disabled = false;
+        orderButton.classList.remove("opacity-50", "cursor-not-allowed");
+      }
+
+      // Process order
+      function processOrder() {
+        const customerName = document
+          .getElementById("customerName")
+          .value.trim();
+        const customerPhone = document
+          .getElementById("customerPhone")
+          .value.trim();
+        const customerNotes = document
+          .getElementById("customerNotes")
+          .value.trim();
+
+        if (!customerName || !customerPhone) {
+          alert("Mohon lengkapi nama dan nomor HP Anda");
+          return;
+        }
+
+        if (Object.keys(cart).length === 0) {
+          alert("Mohon pilih menu terlebih dahulu");
+          return;
+        }
+
+        // Build WhatsApp message
+        let message = `Halo Jeda Kopi! 🍵\n\n`;
+        message += `Saya ingin memesan:\n`;
+        message += `========================\n`;
+
+        let total = 0;
+        Object.entries(cart).forEach(([itemName, quantity]) => {
+          const item = menuItems.find((m) => m.name === itemName);
+          const subtotal = item.price * quantity;
+          total += subtotal;
+          message += `${itemName}\n`;
+          message += `${quantity} x ${formatCurrency(
+            item.price
+          )} = ${formatCurrency(subtotal)}\n\n`;
+        });
+
+        message += `========================\n`;
+        message += `Total: ${formatCurrency(total)}\n\n`;
+        message += `Informasi Pemesan:\n`;
+        message += `Nama: ${customerName}\n`;
+        message += `HP: ${customerPhone}\n`;
+
+        if (customerNotes) {
+          message += `Catatan: ${customerNotes}\n`;
+        }
+
+        message += `\nMohon konfirmasi pesanan ini. Terima kasih! 😊`;
+
+        // Open WhatsApp
+        const whatsappUrl = `https://wa.me/6285298267303?text=${encodeURIComponent(
+          message
+        )}`;
+        window.open(whatsappUrl, "_blank");
+      }
+
+      // Enable form validation
+      function setupFormValidation() {
+        const nameInput = document.getElementById("customerName");
+        const phoneInput = document.getElementById("customerPhone");
+
+        [nameInput, phoneInput].forEach((input) => {
+          input.addEventListener("input", function () {
+            updateOrderSummary();
+          });
+        });
+      }
+
+      // Initialize the application
+      function init() {
+        renderMenu();
+        setupFormValidation();
+        updateOrderSummary();
+      }
+
+      // Start the application when DOM is loaded
+      document.addEventListener("DOMContentLoaded", init);
+    </script>
+  </body>
+</html>
